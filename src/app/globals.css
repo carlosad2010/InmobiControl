@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
+/*
+  Estilo tomado de conaltura.com:
+  - Fondo blanco, títulos teal #006272 en Work Sans 700, texto #3E3E3E.
+  - Botón principal teal sólido, radio 8px, texto blanco en negrita.
+  - Chips/filtros con borde teal fino (0.8px), radio 8px, fondo blanco.
+  - Paneles destacados teal y bloques grises claros con radio 20px.
+  - Tarjetas con radio 20px y sombra 0 4px 14px rgba(0,0,0,.25) en imágenes.
+  - Acentos: verde lima #84BD00 (barra del footer) y verde claro #61CE70 (menú).
+  El sitio es solo claro, así que la app también.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #006272;
+  --brand-dark: #125160;
+  --brand-ink: #17383c;
+  --leaf: #84bd00;
+  --leaf-light: #61ce70;
+  --leaf-soft: #f1f8e3;
+  --coral: #ff7043;
+  --bg: #ffffff;
+  --band: #f4f6f6;
+  --surface: #ffffff;
+  --line: #d9e3e4;
+  --fg: #3e3e3e;
+  --muted: #6b7678;
+  --chip: #e8f1f2;
+  --ok: #3d7a00;
+  --ok-bg: #edf6dc;
+  --warn: #a35f00;
+  --warn-bg: #fff3df;
+  --bad: #c0392b;
+  --bad-bg: #fdeae7;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-ink: var(--brand-ink);
+  --color-leaf: var(--leaf);
+  --color-leaf-light: var(--leaf-light);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-coral: var(--coral);
+  --color-bg: var(--bg);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-chip: var(--chip);
+  --font-sans: var(--font-work-sans), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+h1,
+h2,
+h3 {
+  color: var(--brand);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@layer components {
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 8px; padding: .6rem 1.1rem; font-size: .95rem; font-weight: 700;
+    color: #fff; background: var(--brand); border: 1px solid var(--brand); cursor: pointer;
+    text-decoration: none; transition: background .15s, color .15s;
+  }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn-ghost { background: #fff; color: var(--brand); border: .8px solid var(--brand); font-weight: 500; }
+  .btn-ghost:hover { background: var(--brand); color: #fff; }
+  .btn-ok { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .btn-ok:hover { background: #6f9f00; border-color: #6f9f00; }
+  .btn-danger { background: #fff; color: var(--bad); border: .8px solid var(--bad); font-weight: 500; }
+  .btn-danger:hover { background: var(--bad); color: #fff; }
+  .btn-sm { padding: .3rem .8rem; font-size: .8rem; }
+
+  /* Chip estilo filtros del sitio (Antioquia, Atlántico…) */
+  .chip { display: inline-flex; align-items: center; border: .8px solid var(--brand); border-radius: 8px; padding: .3rem .8rem; color: var(--brand); background: #fff; font-size: .9rem; text-decoration: none; }
+  .chip-on { background: var(--brand); color: #fff; }
+
+  /* Superficies */
+  .card { border-radius: 20px; border: 1px solid var(--line); background: var(--surface); padding: 1.5rem; }
+  .card-shadow { border-radius: 20px; background: var(--surface); padding: 1.5rem; box-shadow: var(--shadow); }
+  .band { border-radius: 20px; background: var(--band); padding: 1.5rem; }
+  /* Panel teal como el buscador "Encuentra el hogar que siempre has soñado" */
+  .panel-brand { border-radius: 20px; background: var(--brand); color: #fff; padding: 1.25rem; }
+  .panel-brand .field { color: #fff; }
+  .panel-brand .input { border-color: transparent; }
+  /* Sobre fondo teal el botón principal pasa a verde para que contraste */
+  .panel-brand .btn:not(.btn-ghost):not(.btn-danger) { background: var(--leaf); border-color: var(--leaf); }
+  .panel-brand .btn:not(.btn-ghost):not(.btn-danger):hover { background: #6f9f00; border-color: #6f9f00; }
+
+  /* Formularios */
+  .field { display: flex; flex-direction: column; gap: .3rem; font-size: .875rem; font-weight: 500; color: var(--muted); }
+  .input {
+    border-radius: 8px; border: 1px solid var(--line); background: #fff;
+    color: var(--fg); padding: .55rem .8rem; font-size: .95rem;
+  }
+  .input:focus { border-color: var(--brand); }
+  .input:focus-visible, .btn:focus-visible, .chip:focus-visible, a:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+
+  .eyebrow { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--leaf); }
+  .h-page { font-size: 2.25rem; line-height: 1.2; }
+  .lede { font-size: 1.05rem; color: var(--fg); max-width: 70ch; }
+
+  /* Tablas */
+  .tbl-box { overflow-x: auto; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+  .tbl { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .9rem; }
+  .tbl th {
+    text-align: left; padding: .75rem .9rem; font-size: .72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .05em; color: #fff; background: var(--brand);
+  }
+  .tbl td { padding: .7rem .9rem; vertical-align: middle; border-bottom: 1px solid var(--line); }
+  .tbl tbody tr:hover td { background: #f8fbfb; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl tfoot td { font-weight: 700; background: var(--band); color: var(--brand-ink); border-top: 2px solid var(--brand); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Estados */
+  .pill { display: inline-block; white-space: nowrap; border-radius: 8px; padding: .12rem .6rem; font-size: .78rem; font-weight: 600; }
+  .pill-bueno, .pill-aprobado, .pill-activo { background: var(--ok-bg); color: var(--ok); }
+  .pill-regular, .pill-pendiente { background: var(--warn-bg); color: var(--warn); }
+  .pill-danado, .pill-rechazado { background: var(--bad-bg); color: var(--bad); }
+  .pill-baja, .pill-inactivo { background: var(--chip); color: var(--muted); }
+  .pill-rol { background: var(--chip); color: var(--brand); }
+
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--brand); }
+  .alert-error { border-radius: 8px; padding: .55rem .8rem; font-size: .9rem; background: var(--bad-bg); color: var(--bad); }
+  .alert-ok { border-radius: 8px; padding: .55rem .8rem; font-size: .9rem; background: var(--ok-bg); color: var(--ok); }
+  .thumb { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--chip); }
 }
