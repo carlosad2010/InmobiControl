@@ -2,7 +2,7 @@
 
 > Documento de traspaso para continuar el desarrollo con Claude Code en VS Code.
 > Resume el reto, las decisiones tomadas, lo construido, cómo está verificado y lo que falta.
-> Última actualización: 2026-12-01 · Rama: `mvp-inventario` · Commit base: `4526385`.
+> Última actualización: 2026-12-01 · Rama: `main` (antes `mvp-inventario`) · Remoto: `github.com/carlosad2010/InmobiControl`.
 
 ---
 
@@ -49,7 +49,7 @@ Tampoco hay un proceso formal para aprobar el inventario ni para registrar trasl
 | Autenticación | Propia: bcryptjs + JWT HS256 (jose) en cookie httpOnly, 8 h | Sin librerías de auth externas. |
 | Validación | zod 4 | |
 | Fotos | Comprimidas en el navegador (JPEG, máx. 1280 px) y guardadas **en Neon** (tabla `imagenes`, base64) | Para producción conviene migrar a Vercel Blob o S3. |
-| Despliegue previsto | Vercel | Aún no desplegado ni con remoto git. |
+| Despliegue previsto | Vercel | Código en GitHub (`InmobiControl`); aún no desplegado. |
 
 **Patrón de autorización:**
 
@@ -315,8 +315,9 @@ scripts/
 
 ## 13. Cómo trabajar en este repo
 
-- Rama de trabajo: `mvp-inventario`. `main` solo tiene el commit inicial de create-next-app.
-- No hay remoto git configurado todavía.
+- Rama de trabajo: `main` (la antigua `mvp-inventario` se renombró a `main`). Para cambios grandes, crea una rama y abre PR.
+- Remoto: `origin` → `https://github.com/carlosad2010/InmobiControl.git`. `main` sigue a `origin/main`.
+- Desarrollo diario desde Claude Code en la terminal de VS Code; `CLAUDE.md` carga este SPEC y `AGENTS.md` en cada sesión.
 - Antes de terminar cualquier cambio, ejecuta:
 
   ```bash
