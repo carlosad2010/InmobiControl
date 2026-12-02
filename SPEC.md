@@ -49,7 +49,7 @@ Tampoco hay un proceso formal para aprobar el inventario ni para registrar trasl
 | Autenticación | Propia: bcryptjs + JWT HS256 (jose) en cookie httpOnly, 8 h | Sin librerías de auth externas. |
 | Validación | zod 4 | |
 | Fotos | Comprimidas en el navegador (JPEG, máx. 1280 px) y guardadas **en Neon** (tabla `imagenes`, base64) | Para producción conviene migrar a Vercel Blob o S3. |
-| Despliegue previsto | Vercel | Código en GitHub (`InmobiControl`); aún no desplegado. |
+| Despliegue | Vercel | Demo: https://inmobi-control.vercel.app/ · Código en GitHub (`InmobiControl`). |
 
 **Patrón de autorización:**
 
@@ -273,7 +273,7 @@ En los datos demo, personas, direcciones, artículos y valores son **ficticios**
 
 ## 11. Próximos pasos sugeridos (backlog)
 
-1. **Desplegar en Vercel:** crear el repo remoto, conectar Neon (o la integración de Neon en el Marketplace) y definir las variables de entorno.
+1. ~~**Desplegar en Vercel**~~ · Hecho: https://inmobi-control.vercel.app/
 2. **Fotos en Vercel Blob o S3** en lugar de base64 en Neon. Hoy hay un límite de 4 MB por acción, en `next.config.ts`.
 3. **Etiquetas QR por artículo** (PDF imprimible por sala) y un lector QR en la app que abra la ficha.
 4. **Acta de inventario por sala** (aprobación formal del inventario, que pide el reto). Hoy solo existen las aprobaciones de traslados y bajas.

@@ -2,9 +2,11 @@
 
 **MVP del reto 19 de EstudIA.** Es un inventario centralizado de las salas de ventas, los apartamentos modelo y las bodegas de Conaltura. Con él se sabe qué hay en cada espacio, en qué estado está, quién responde por ello y qué se puede reutilizar antes de comprar.
 
+**Demo en línea:** [https://inmobi-control.vercel.app/](https://inmobi-control.vercel.app/)
+
 ![Resumen del inventario](docs/pantallazos/02-resumen.jpg)
 
-**Stack:** Next.js 16 (App Router, Server Actions) · Neon Postgres · Drizzle ORM · sesión con JWT en cookie (jose + bcrypt) · Tailwind 4. El destino de despliegue es Vercel.
+**Stack:** Next.js 16 (App Router, Server Actions) · Neon Postgres · Drizzle ORM · sesión con JWT en cookie (jose + bcrypt) · Tailwind 4. Desplegado en Vercel.
 
 > ¿Vas a seguir el desarrollo con Claude Code? Empieza por [SPEC.md](SPEC.md). Tiene el contexto del reto, las decisiones tomadas, las trampas conocidas y el backlog.
 
@@ -199,6 +201,8 @@ docs/pantallazos/         capturas usadas en este README
 El navegador reduce la foto a 1280 px en JPEG antes de enviarla, y la foto se guarda en la tabla `imagenes` de Neon. Para el MVP es suficiente. En producción conviene moverlas a Vercel Blob o S3 y guardar solo la URL.
 
 ## Despliegue en Vercel
+
+La demo está publicada en [https://inmobi-control.vercel.app/](https://inmobi-control.vercel.app/). Para desplegar tu propia copia:
 
 1. Importa el repositorio.
 2. Agrega `DATABASE_URL` y `SESSION_SECRET` en *Environment Variables*.
