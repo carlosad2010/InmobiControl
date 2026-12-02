@@ -72,7 +72,7 @@ export async function resolverMovimiento(id: number, aprobar: boolean): Promise<
   try {
     u = await exigir(
       (x) => (m.tipo === "baja" ? puede.aprobarBajas(x.rol) : puede.aprobarTraslados(x.rol)),
-      m.tipo === "baja" ? "Solo el administrador aprueba bajas" : "No puedes aprobar traslados",
+      m.tipo === "baja" ? "Tu rol no puede aprobar bajas" : "Tu rol no puede aprobar traslados",
     );
   } catch (e) {
     return { error: (e as Error).message };
