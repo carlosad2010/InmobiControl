@@ -277,7 +277,13 @@ async function main() {
     const cand = insertados.filter((x) => x.ubicacionId === ub.id);
     const danado = cand.find((x) => x.estado === "danado");
     if (danado && rnd() < 0.6) {
-      movs.push({ articuloId: danado.id, tipo: "baja", origenId: ub.id, motivo: elegir(["Daño sin reparación posible", "Pantalla rota", "Tapizado roto y manchado", "Pieza dañada en montaje"]), estado: "pendiente", solicitadoPor: coord.id, creadoEn: haceDias(Math.floor(rnd() * 6)) });
+      const MOTIVO_BAJA: Record<string, string[]> = {
+        Mobiliario: ["Tapizado roto y manchado", "Estructura partida en montaje"],
+        Tecnología: ["Pantalla rota", "No enciende; reparación más costosa que reponer"],
+        Electrodomésticos: ["Falla eléctrica sin reparación posible", "No enciende; reparación más costosa que reponer"],
+      };
+      const motivo = elegir(MOTIVO_BAJA[danado.categoria] ?? ["Daño sin reparación posible", "Deterioro por uso"]);
+      movs.push({ articuloId: danado.id, tipo: "baja", origenId: ub.id, motivo, estado: "pendiente", solicitadoPor: coord.id, creadoEn: haceDias(Math.floor(rnd() * 6)) });
       hist.push({ articuloId: danado.id, usuarioId: coord.id, accion: "Solicitud de baja", creadoEn: haceDias(1) });
     } else if (cand.length) {
       const a = elegir(cand.filter((x) => x.estado !== "danado")) ?? cand[0];

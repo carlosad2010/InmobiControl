@@ -133,7 +133,7 @@ h3 {
   .pill-baja, .pill-inactivo { background: var(--chip); color: var(--muted); }
   .pill-rol { background: var(--chip); color: var(--brand); }
 
-  .code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--brand); }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--brand); white-space: nowrap; }
   .alert-error { border-radius: 8px; padding: .55rem .8rem; font-size: .9rem; background: var(--bad-bg); color: var(--bad); }
   .alert-ok { border-radius: 8px; padding: .55rem .8rem; font-size: .9rem; background: var(--ok-bg); color: var(--ok); }
   .thumb { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--chip); }

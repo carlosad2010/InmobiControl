@@ -43,23 +43,33 @@ export default async function Resumen({ searchParams }: PageProps<"/">) {
     .where(and(eq(movimientos.estado, "pendiente"), inArray(movimientos.origenId, ids)));
 
   // Reutilizables: en bodega o en sala cerrada, y no dañados
+  const condReutilizable = and(visibles, ne(articulos.estado, "danado"), or(eq(ubicaciones.tipo, "bodega"), eq(ubicaciones.abierta, false)));
+  const [totReu] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(articulos).innerJoin(ubicaciones, eq(articulos.ubicacionId, ubicaciones.id))
+    .where(condReutilizable);
   const reutilizables = await db
     .select({ id: articulos.id, codigo: articulos.codigo, nombre: articulos.nombre, estado: articulos.estado, valor: articulos.valorCompra, ubicacion: ubicaciones.nombre })
     .from(articulos).innerJoin(ubicaciones, eq(articulos.ubicacionId, ubicaciones.id))
-    .where(and(visibles, ne(articulos.estado, "danado"), or(eq(ubicaciones.tipo, "bodega"), eq(ubicaciones.abierta, false))))
+    .where(condReutilizable)
     .orderBy(desc(articulos.valorCompra)).limit(8);
 
   const hace90 = sql`now() - interval '90 days'`;
+  const condAtencion = and(visibles, or(eq(articulos.estado, "danado"), lt(articulos.verificadoEn, hace90)));
+  const [totAte] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(articulos).where(condAtencion);
   const atencion = await db
     .select({ id: articulos.id, codigo: articulos.codigo, nombre: articulos.nombre, estado: articulos.estado, ubicacion: ubicaciones.nombre })
     .from(articulos).innerJoin(ubicaciones, eq(articulos.ubicacionId, ubicaciones.id))
-    .where(and(visibles, or(eq(articulos.estado, "danado"), lt(articulos.verificadoEn, hace90))))
+    .where(condAtencion)
+    .orderBy(desc(sql`${articulos.estado} = 'danado'`), articulos.verificadoEn)
     .limit(8);
 
   const kpis = [
     { v: tot.n, l: "artículos activos" },
     ...(puede.verValorizacion(u.rol) ? [{ v: cop(Number(tot.valor)), l: "valor de compra registrado" }] : []),
-    { v: reutilizables.length, l: "disponibles para reutilizar", hl: true },
+    { v: totReu.n, l: "disponibles para reutilizar", hl: true },
     { v: pend.n, l: "solicitudes pendientes" },
     { v: dan.n, l: "artículos dañados" },
   ];
@@ -77,8 +87,8 @@ export default async function Resumen({ searchParams }: PageProps<"/">) {
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         {kpis.map((k) => (
-          <div key={k.l} className={k.hl ? "panel-brand" : "card-shadow"}>
-            <b className="block text-3xl tabular-nums" style={{ color: k.hl ? "#fff" : "var(--brand)" }}>{k.v}</b>
+          <div key={k.l} className={`min-w-0 ${k.hl ? "panel-brand" : "card-shadow"}`}>
+            <b className="block text-[clamp(1.1rem,1.6vw,1.875rem)] leading-tight tabular-nums whitespace-nowrap" style={{ color: k.hl ? "#fff" : "var(--brand)" }}>{k.v}</b>
             <span className="text-sm" style={{ color: k.hl ? "var(--leaf-light)" : "var(--muted)" }}>{k.l}</span>
           </div>
         ))}
@@ -86,12 +96,18 @@ export default async function Resumen({ searchParams }: PageProps<"/">) {
       <div className="grid gap-6 md:grid-cols-2">
         <section className="band">
           <h2 className="text-xl">Disponible para reutilizar</h2>
-          <p className="mb-2 text-sm text-muted">En bodega o en salas cerradas. Revísalo antes de comprar dotación.</p>
+          <p className="mb-2 text-sm text-muted">
+            En bodega o en salas cerradas. Revísalo antes de comprar dotación.
+            {totReu.n > reutilizables.length && <> Los {reutilizables.length} de mayor valor de {totReu.n}.</>}
+          </p>
           <Lista items={reutilizables} vacio="No hay artículos disponibles en bodega ni en salas cerradas." />
         </section>
         <section className="band">
           <h2 className="text-xl">Requieren atención</h2>
-          <p className="mb-2 text-sm text-muted">Dañados o sin verificar hace más de 90 días.</p>
+          <p className="mb-2 text-sm text-muted">
+            Dañados o sin verificar hace más de 90 días.
+            {totAte.n > atencion.length && <> Primeros {atencion.length} de {totAte.n}.</>}
+          </p>
           <Lista items={atencion} vacio="Todo está verificado y en buen estado." />
         </section>
       </div>

@@ -67,7 +67,7 @@ export default async function Inventario({ searchParams }: PageProps<"/inventari
                     ? <img className="thumb" src={`/api/imagenes/${a.imagenId}`} alt="" loading="lazy" />
                     : <span className="thumb inline-flex items-center justify-center text-[10px] text-muted">sin foto</span>}
                 </td>
-                <td className="code">{a.codigo}</td>
+                <td className="code whitespace-nowrap">{a.codigo}</td>
                 <td className="font-medium">{a.nombre}</td>
                 <td>{a.categoria}</td>
                 <td>{a.ubicacion}</td>
